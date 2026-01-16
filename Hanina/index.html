@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 18th Birthday Haneen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Cairo:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#f7b7d2;
+      --pink-dark:#e88bb6;
+      --mauve:#b57edc;
+      --lavender:#efe8ff;
+      --white:#fff;
+      --text:#4a2c3a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Cairo',sans-serif;
+      background:linear-gradient(135deg,var(--lavender),var(--pink));
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    .page{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+    }
+    .card{
+      background:rgba(255,255,255,.9);
+      border-radius:28px;
+      padding:40px 30px;
+      max-width:1100px;
+      width:100%;
+      box-shadow:0 20px 50px rgba(0,0,0,.1);
+      position:relative;
+    }
+    h1,h2,h3{font-family:'Playfair Display',serif}
+    h1{font-size:3rem;margin:0 0 10px}
+    h2{font-weight:400;margin:0}
+    .split{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:30px;
+      align-items:center;
+    }
+    @media(max-width:900px){
+      .split{grid-template-columns:1fr}
+      h1{font-size:2.4rem}
+    }
+
+    /* Calendar */
+    .calendar{
+      background:linear-gradient(135deg,#fff,var(--lavender));
+      border-radius:22px;
+      padding:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,.08);
+    }
+    .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .month{font-weight:600}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:8px;
+      font-size:.9rem;
+    }
+    .day{
+      height:36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:10px;
+      background:#fff;
+    }
+    .next-btn{
+        background: #e88bb6;
+        border-radius: 30px;
+        height: 10vh;
+        width: 25vh;
+        border-style: none;
+    }
+    .special{
+      background:linear-gradient(135deg,var(--pink-dark),var(--mauve));
+      color:#fff;
+      position:relative;
+      box-shadow:0 8px 20px rgba(181,126,220,.45);
+    }
+    .special::after{
+      content:"★";
+      position:absolute;
+      top:-10px;right:-6px;
+      color:#fff;
+      font-size:1.1rem;
+    }
+    .hint{margin-top:14px;text-align:center;opacity:.8}
+
+    /* Envelope */
+    .envelope-wrap{
+      margin-top:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      cursor:pointer;
+    }
+    .tap{font-size:.9rem;opacity:.7}
+    .envelope{
+      width:70px;height:46px;position:relative;
+      background:var(--pink-dark);
+      border-radius:6px;
+      box-shadow:0 8px 18px rgba(0,0,0,.15);
+      transition:transform .4s ease;
+    }
+    .envelope:hover{transform:translateY(-3px)}
+    .env-flap{
+      position:absolute;left:0;top:0;width:100%;height:100%;
+      clip-path:polygon(0 0,50% 55%,100% 0,100% 0,0 0);
+      background:var(--mauve);
+      border-radius:6px 6px 0 0;
+    }
+
+    /* Page 2 */
+    .hidden{display:none}
+    .letter-area{
+      display:grid;
+      grid-template-columns:1.4fr .6fr;
+      gap:30px;
+      align-items:start;
+    }
+    @media(max-width:900px){.letter-area{grid-template-columns:1fr}}
+
+    .envelope-big{
+      width:180px;height:120px;margin:0 auto 20px;position:relative;
+      background:var(--pink-dark);border-radius:12px;
+      box-shadow:0 15px 35px rgba(0,0,0,.18);
+      animation:float 3s ease-in-out infinite;
+    }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    .flap-big{
+      position:absolute;left:0;top:0;width:100%;height:100%;
+      background:var(--mauve);
+      clip-path:polygon(0 0,50% 55%,100% 0,100% 0,0 0);
+      border-radius:12px 12px 0 0;
+      transform-origin:top;
+      animation:open 1.6s ease forwards .6s;
+    }
+    @keyframes open{to{transform:rotateX(160deg)}}
+
+    .paper{
+      background:#fff;border-radius:14px;padding:28px;
+      box-shadow:0 10px 25px rgba(0,0,0,.1);
+      animation:unfold 1.6s ease forwards 1.6s;
+      opacity:0;transform:translateY(20px);
+    }
+    @keyframes unfold{to{opacity:1;transform:translateY(0)}}
+
+    .message{line-height:1.9;font-size:1.05rem}
+
+    .photos{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:14px
+    }
+    .ph{
+      height:150px;border-radius:18px;
+      background:linear-gradient(135deg,var(--pink),var(--mauve));
+      display:flex;align-items:center;justify-content:center;color:#fff
+    }
+    footer{text-align:center;opacity:.6;margin-top:20px}
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <section id="page1" class="page">
+    <div class="card">
+      <div class="split">
+        <div>
+          <h1>Happy 18th Birthday</h1>
+          <h2>Haneen ✨</h2>
+          <p>17 January</p>
+
+          <div class="envelope-wrap" onclick="goLetter()">
+            <div class="envelope">
+              <div class="env-flap"></div>
+            </div>
+            <div class="tap">Tap the letter 🤍</div>
+          </div>
+        </div>
+
+        <div class="calendar">
+          <div class="cal-header">
+            <div class="month">January</div>
+            <div>2025</div>
+          </div>
+          <div class="grid">
+            <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div>
+            <div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div>
+            <div class="day">15</div><div class="day">16</div><div class="day special">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div>
+            <div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div><div class="day">28</div>
+            <div class="day">29</div><div class="day">30</div><div class="day">31</div>
+          </div>
+          <div class="hint">The most special day 🌸</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section id="page2" class="page hidden">
+    <div class="card">
+      <div class="envelope-big">
+        <div class="flap-big"></div>
+      </div>
+
+      <div class="letter-area">
+        <div class="paper">
+          <h3>To Haneen 🤍</h3>
+          <div class="message">
+            <!-- اكتبي رسالتك الطويلة هنا -->
+            <p>اكتبي هنا الرسالة اللي في قلبك…<br>كلام طويل، دافي، صادق، من غير استعجال 💗</p>
+          </div>
+        </div>
+
+        <div class="photos">
+          <div class="ph" style="background:url('photo1.jpg') center/cover;"></div>
+          <div class="ph" style="background:url('photo2.jpg') center/cover;"></div>
+          <div class="ph" style="background:url('photo3.jpg') center/cover;"></div>
+          <div class="ph" style="background:url('photo4.jpg') center/cover;"></div>
+
+
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:30px">
+        <button class="next-btn" onclick="goVideo()">Let’s continue 🤍</button>
+      </div>
+      <footer>Made with love 🤍</footer>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section id="page3" class="page hidden">
+    <div class="card" style="max-width:900px;text-align:center;position:relative;overflow:hidden">
+
+      <!-- floating hearts -->
+      <div class="hearts">
+        <span>💗</span><span>🌸</span><span>💗</span><span>🌸</span><span>💗</span>
+      </div>
+
+      <h2 style="margin-bottom:10px">A Message From Me 🤍</h2>
+      <p style="opacity:.75;margin-bottom:20px">This is from my heart to yours</p>
+
+      <div style="border-radius:36px;overflow:hidden;box-shadow:0 25px 55px rgba(0,0,0,.18);padding:8px;margin-bottom:25px;background:linear-gradient(135deg,#f7b7d2,#b57edc)">
+        <!-- حطي اسم الفيديو هنا -->
+        <video autoplay muted controls playsinline style="width:100%;display:block">
+          <source src="/Hanina/video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <p style="font-size:1.1rem;line-height:1.9">
+        No matter how far the distance is,<br>
+        you will always be one of the closest people to my heart 🤍<br><br>
+        Happy 18th Birthday, Haneen 🌸
+      </p>
+
+    </div>
+  </section>
+
+  <script>
+    function goVideo(){
+      document.getElementById('page2').classList.add('hidden');
+      document.getElementById('page3').classList.remove('hidden');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function goLetter(){
+      document.getElementById('page1').classList.add('hidden');
+      document.getElementById('page2').classList.remove('hidden');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
